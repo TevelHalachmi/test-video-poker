@@ -1,0 +1,52 @@
+  <!DOCTYPE html>
+  <html lang="en" dir="ltr">
+    <head>
+      <meta charset="utf-8">
+      <title>Video Poker</title>
+      <style>
+        #gdk-loading-overlay {
+          position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+          background: rgba(0,0,0,0.85); color: #fff; display: flex;
+          flex-direction: column; align-items: center; justify-content: center;
+          z-index: 9999; font-family: sans-serif;
+        }
+        #gdk-loading-overlay .spinner {
+          width: 40px; height: 40px; border: 4px solid #555;
+          border-top-color: #fff; border-radius: 50%;
+          animation: gdk-spin 0.8s linear infinite; margin-bottom: 16px;
+        }
+        @keyframes gdk-spin { to { transform: rotate(360deg); } }
+        #gdk-loading-overlay .status { font-size: 16px; opacity: 0.8; }
+        #gdk-error-banner {
+          display: none; position: fixed; top: 0; left: 0; width: 100%;
+          background: #c0392b; color: #fff; text-align: center;
+          padding: 10px; font-family: sans-serif; font-size: 14px; z-index: 10000;
+          cursor: pointer;
+        }
+      </style>
+    </head>
+    <body>
+      <div id="gdk-loading-overlay">
+        <div class="spinner"></div>
+        <div class="status">Connecting to server...</div>
+      </div>
+      <div id="gdk-error-banner" onclick="this.style.display='none'">Error</div>
+      <canvas id="bannerCanvas"></canvas>
+      <canvas id="mainCanvas"></canvas>
+      <canvas id="BGCanvas"></canvas>
+      <canvas id="aniCanvas"></canvas>
+      <canvas id="glassCanvas"></canvas>
+      <canvas id="btnCanvas"></canvas>
+      <canvas id="BGBtnCanvas"></canvas>
+    </body>
+
+    <link rel= "stylesheet" type="text/css" href="CSS/Chela/chelafont.css">
+    <link rel= "stylesheet" type="text/css" href="CSS/TheBlacklist/font.css">
+
+    <script src="JS/gdk-client.js"></script>
+    <script src="JS/asyncHelperFunctions.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/animations.js"></script>
+    <script src="JS/gamePlay.js"></script>
+    <script src="JS/userInterface.js"></script>
+  </html>
